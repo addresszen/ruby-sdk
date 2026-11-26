@@ -1,0 +1,29 @@
+# Generated from the OpenAPI spec. Do not edit.
+
+module AddressZen
+  module Types
+    class UsaVerifyMatch < Model
+      def query: () -> String
+      def query_city: () -> String
+      def query_state: () -> String
+      def query_zip_code: () -> String
+      def match: () -> match
+      def count: () -> Integer
+      def fit: () -> Float
+      def confidence: () -> Float
+      def match_information: () -> String
+      def address_line_one: () -> String
+      def address_line_two: () -> String
+      def city: () -> String
+      def state: () -> String
+      def zip_code: () -> String
+      def country_iso_2: () -> String
+
+      type match = Types::UsaCassVerifiedAddress | Types::Address
+
+      private
+
+      def hydrate_match: (Hash[String, untyped] value) -> match
+    end
+  end
+end

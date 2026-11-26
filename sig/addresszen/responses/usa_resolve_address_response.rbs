@@ -1,0 +1,13 @@
+# Generated from the OpenAPI spec. Do not edit.
+
+module AddressZen
+  module Responses
+    class UsaResolveAddressResponse < Model
+      # Known values: 2000
+      def code: () -> Integer
+      # Known values: "Success"
+      def message: () -> String
+      def result: () -> Types::Address
+    end
+  end
+end

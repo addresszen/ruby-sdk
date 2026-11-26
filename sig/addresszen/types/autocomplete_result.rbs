@@ -1,0 +1,9 @@
+# Generated from the OpenAPI spec. Do not edit.
+
+module AddressZen
+  module Types
+    class AutocompleteResult < Model
+      def hits: () -> Array[Types::AddressSuggestion]
+    end
+  end
+end

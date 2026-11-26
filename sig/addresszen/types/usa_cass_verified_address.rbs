@@ -1,0 +1,62 @@
+# Generated from the OpenAPI spec. Do not edit.
+
+module AddressZen
+  module Types
+    class UsaCassVerifiedAddress < Model
+      def address1: () -> String
+      def address2: () -> String
+      def address3: () -> String
+      def area_code: () -> String
+      def carrier_route: () -> String
+      def check_digit: () -> String
+      def city: () -> String
+      def city_abbreviation: () -> String
+      def congressional_district: () -> String
+      def country_code: () -> String
+      def county: () -> String
+      def day_light_savings: () -> bool
+      def delivery_point: () -> String
+      # Known values: "Y", "S", "D", "N", ""
+      def dpv: () -> String
+      # Known values: "Y", "N", ""
+      def dpv_cmra: () -> String
+      def dpv_footnotes: () -> String
+      # Known values: "Y", "N", ""
+      def dpv_no_stat: () -> String
+      # Known values: "Y", "N", ""
+      def dpv_vacant: () -> String
+      def elot: () -> String
+      def finance_number: () -> String
+      def fips_county_code: () -> String
+      def firm: () -> String
+      def footnotes: () -> String
+      def geo_coded: () -> bool
+      # Known values: "L", ""
+      def lacs_indicator: () -> String
+      # Known values: "A", "00", "09", "14", "92", ""
+      def lacs_link_footnote: () -> String
+      # Known values: "Y", "S", "N", ""
+      def lacs_link_indicator: () -> String
+      def latitude: () -> String
+      def longitude: () -> String
+      def parsed_pmb_designator: () -> String
+      def parsed_pmb_number: () -> String
+      def parsed_post_directional: () -> String
+      def parsed_pre_directional: () -> String
+      def parsed_primary_number: () -> String
+      def parsed_street_name: () -> String
+      def parsed_suffix: () -> String
+      def parsed_unit_designator: () -> String
+      def parsed_unit_number: () -> String
+      def rdi: () -> String
+      # Known values: "C", "F", "G", "H", "M", "P", "R", "S", "U", ""
+      def record_type: () -> String
+      def state: () -> String
+      # Known values: "", "00", "A"
+      def suite_link_footnote: () -> String
+      def time_zone: () -> String
+      def urbanization: () -> String
+      def zip_code: () -> String
+    end
+  end
+end

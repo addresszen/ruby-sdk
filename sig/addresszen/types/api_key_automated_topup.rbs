@@ -1,0 +1,9 @@
+# Generated from the OpenAPI spec. Do not edit.
+
+module AddressZen
+  module Types
+    class ApiKeyAutomatedTopup < Model
+      def enabled: () -> bool
+    end
+  end
+end

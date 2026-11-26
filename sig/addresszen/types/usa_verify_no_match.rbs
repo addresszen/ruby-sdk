@@ -1,0 +1,32 @@
+# Generated from the OpenAPI spec. Do not edit.
+
+module AddressZen
+  module Types
+    class UsaVerifyNoMatch < Model
+      def query: () -> String
+      def query_city: () -> String
+      def query_state: () -> String
+      def query_zip_code: () -> String
+      def match: () -> Hash[String, untyped]?
+      # Known values: 0
+      def count: () -> Integer
+      # Known values: 0
+      def fit: () -> Integer
+      # Known values: 0
+      def confidence: () -> Integer
+      def match_information: () -> String
+      # Known values: ""
+      def address_line_one: () -> String
+      # Known values: ""
+      def address_line_two: () -> String
+      # Known values: ""
+      def city: () -> String
+      # Known values: ""
+      def state: () -> String
+      # Known values: ""
+      def zip_code: () -> String
+      # Known values: ""
+      def country_iso_2: () -> String
+    end
+  end
+end

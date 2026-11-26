@@ -1,0 +1,153 @@
+# Generated from the OpenAPI spec. Do not edit.
+
+module AddressZen
+  # The client method every operation calls.
+  interface _Requester
+    def request: (
+      String method,
+      String path,
+      Symbol auth,
+      ?path: Hash[String, untyped],
+      ?query: Hash[String, untyped],
+      ?body: Hash[String, untyped],
+      ?response: singleton(Model)
+    ) -> untyped
+  end
+
+  module Operations : _Requester
+    def key_availability: (String key) -> Responses::ApiKeyResponse
+
+    def key_details: (String key) -> Responses::ApiKeyDetailsResponse
+
+    def update_key_details: (
+      String key,
+      ?name: String?,
+      ?daily_limit: Hash[String, untyped]?,
+      ?monthly_limit: Hash[String, untyped]?,
+      ?individual_limit: Hash[String, untyped]?,
+      ?allowed_urls: Array[String]?,
+      ?redact_days: Integer?,
+      ?notifications: Hash[String, untyped]?,
+      ?ip_forwarding: bool?,
+      ?datasets: Hash[String, untyped]?
+    ) -> Responses::ApiKeyDetailsResponse
+
+    def key_usage: (
+      String key,
+      ?start: Integer?,
+      ?end: Integer?,
+      ?tags: (String | Array[String])?,
+      ?licensee: String?
+    ) -> Responses::ApiKeyUsageResponse
+
+    def key_logs: (String key, ?start: Integer?, ?end: Integer?, ?licensee: String?) -> String
+
+    def address_verify: (
+      query: String,
+      ?tags: (String | Array[String])?,
+      ?remove_firm: String?,
+      ?context: String?,
+      ?zip_code: String?,
+      ?city: String?,
+      ?state: String?
+    ) -> Responses::VerifyResponse
+
+    def find_address: (
+      ?query: String?,
+      ?dataset: Array[String]?,
+      ?context: String?,
+      ?limit: Integer?,
+      ?bias_lonlat: String?,
+      ?bias_ip: String?,
+      ?box: (String | Array[String])?,
+      ?postal_code: String?,
+      ?postal_code_2: String?,
+      ?postal_code_3: String?,
+      ?city: String?,
+      ?state: String?,
+      ?state_code: String?,
+      ?bias_postal_code: String?,
+      ?bias_postal_code_2: String?,
+      ?bias_postal_code_3: String?,
+      ?bias_city: String?,
+      ?bias_state: String?,
+      ?bias_state_code: String?,
+      ?is_pobox: String?,
+      ?is_business: String?
+    ) -> Responses::AutocompleteResponse
+
+    def retrieve_address: (
+      String address,
+      ?licensee: String?,
+      ?filter: (String | Array[String])?,
+      ?tags: (String | Array[String])?,
+      ?remove_firm: String?
+    ) -> Responses::UsaResolveAddressResponse
+
+    def find_place: (
+      ?query: String?,
+      ?country_iso: (String | Array[String])?,
+      ?bias_country_iso: (String | Array[String])?,
+      ?bias_lonlat: String?,
+      ?bias_ip: String?
+    ) -> Responses::PlaceResponse
+
+    def resolve_place: (
+      String place,
+      ?tags: (String | Array[String])?
+    ) -> Responses::ResolvePlaceResponse
+
+    def list_licensees: (
+      String key,
+      ?starting_after: String?,
+      ?limit: Integer?,
+      ?query: String?
+    ) -> Responses::LicenseesResponse
+
+    def create_licensee: (
+      String key,
+      ?name: String?,
+      ?address: String?,
+      ?postcode: String?,
+      ?whitelist: Array[String]?,
+      ?daily: Hash[String, untyped]?
+    ) -> Responses::LicenseeResponse
+
+    def retrieve_licensee: (String key, String licensee) -> Responses::LicenseeResponse
+
+    def delete_licensee: (String key, String licensee) -> Responses::DeleteLicenseeResponse
+
+    def update_licensee: (
+      String key,
+      String licensee,
+      ?name: String?,
+      ?address: String?,
+      ?postcode: String?,
+      ?whitelist: Array[String]?,
+      ?daily: Hash[String, untyped]?
+    ) -> Responses::LicenseeResponse
+
+    def regenerate_licensee_key: (String key, String licensee) -> Responses::LicenseeResponse
+
+    def list_configs: (String key) -> Responses::ConfigsResponse
+
+    def create_config: (String key, name: String, payload: String) -> Responses::ConfigResponse
+
+    def retrieve_config: (String key, String config) -> Responses::ConfigResponse
+
+    def delete_config: (String key, String config) -> Responses::DeleteConfigResponse
+
+    def update_config: (String key, String config, ?payload: String?) -> Responses::ConfigResponse
+
+    def email_validation: (
+      query: String,
+      ?tags: (String | Array[String])?
+    ) -> Responses::EmailResponse
+
+    def phone_number_validation: (
+      query: String,
+      ?current_carrier: String?,
+      ?tags: (String | Array[String])?
+    ) -> Responses::PhoneNumberResponse
+  end
+end

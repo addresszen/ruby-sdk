@@ -1,0 +1,5 @@
+module AddressZen
+  class Client < BaseClient
+    include Operations
+  end
+end
