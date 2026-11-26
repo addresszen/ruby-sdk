@@ -60,7 +60,10 @@ jobs:
           status=$(curl -s -o /dev/null -w '%{http_code}' "https://rubygems.org/api/v2/rubygems/addresszen/versions/$VERSION.json")
           echo "exists=$([[ "$status" == 200 ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - if: steps.published.outputs.exists == 'false'
-        uses: rubygems/configure-rubygems-credentials@v2.1.0
+        uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          # addresszen-ops: a pending trusted publisher creates the gem only when told its owner.
+          owner: "256967"
       - if: steps.published.outputs.exists == 'false'
         run: gem push addresszen-${{ steps.release.outputs.version }}.gem
       - if: steps.published.outputs.exists == 'true'
