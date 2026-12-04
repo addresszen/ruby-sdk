@@ -45,7 +45,7 @@ module AddressZen
     def address_verify: (
       query: String,
       ?tags: (String | Array[String])?,
-      ?remove_firm: String?,
+      ?remove_firm: (bool | String)?,
       ?context: String?,
       ?zip_code: String?,
       ?city: String?,
@@ -58,7 +58,7 @@ module AddressZen
       ?context: String?,
       ?limit: Integer?,
       ?bias_lonlat: String?,
-      ?bias_ip: String?,
+      ?bias_ip: (bool | String)?,
       ?box: (String | Array[String])?,
       ?postal_code: String?,
       ?postal_code_2: String?,
@@ -72,8 +72,8 @@ module AddressZen
       ?bias_city: String?,
       ?bias_state: String?,
       ?bias_state_code: String?,
-      ?is_pobox: String?,
-      ?is_business: String?
+      ?is_pobox: (bool | String)?,
+      ?is_business: (bool | String)?
     ) -> Responses::AutocompleteResponse
 
     def retrieve_address: (
@@ -81,7 +81,7 @@ module AddressZen
       ?licensee: String?,
       ?filter: (String | Array[String])?,
       ?tags: (String | Array[String])?,
-      ?remove_firm: String?
+      ?remove_firm: (bool | String)?
     ) -> Responses::UsaResolveAddressResponse
 
     def find_place: (
@@ -89,7 +89,7 @@ module AddressZen
       ?country_iso: (String | Array[String])?,
       ?bias_country_iso: (String | Array[String])?,
       ?bias_lonlat: String?,
-      ?bias_ip: String?
+      ?bias_ip: (bool | String)?
     ) -> Responses::PlaceResponse
 
     def resolve_place: (
@@ -146,7 +146,7 @@ module AddressZen
 
     def phone_number_validation: (
       query: String,
-      ?current_carrier: String?,
+      ?current_carrier: (bool | String)?,
       ?tags: (String | Array[String])?
     ) -> Responses::PhoneNumberResponse
   end

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 (2026-12-04)
+
+### Bug Fixes
+
+* Export the SDK audit spec fixes
+* Ruby SDK audit findings from 2026-12-02
+* Accept true for flags such as remove_firm and current_carrier in RBS signatures
+
 ## 0.1.1 (2026-11-26)
 
 ### Bug Fixes

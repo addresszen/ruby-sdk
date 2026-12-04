@@ -128,7 +128,7 @@ module AddressZen
       # @return [String]
       def footnotes = @hash["footnotes"]
 
-      # Indicates whether the address was geo-coded
+      # Indicates whether the address was geocoded
       #
       # @return [Boolean]
       def geo_coded = @hash["geo_coded"]

@@ -167,11 +167,11 @@ module AddressZen
     #
     # @param query [String] Address input to verify.
     # @param tags [String, Array<String>] Tags
-    # @param remove_firm [String] Remove Firm
+    # @param remove_firm [Boolean, String] Remove Firm
     # @param context [String] Identify the country of the address to verify. Defaults to United
     #   States (USA)
     # @param zip_code [String] Specify the ZIP code of an address. The following formats are
-    #   accepted: `81073-1119`, `810731119`, `81073`.
+    #   accepted: `88310-5631`, `883105631`, `88310`.
     # @param city [String] City of an address.
     # @param state [String] State of an address. For the US, use the 2-letter state abbreviation.
     # @return [Responses::VerifyResponse]
@@ -205,7 +205,7 @@ module AddressZen
     # @param context [String] Context
     # @param limit [Integer] Limit
     # @param bias_lonlat [String] Bias by Geolocation
-    # @param bias_ip [String] Bias by Geolocation of IP
+    # @param bias_ip [Boolean, String] Bias by Geolocation of IP
     # @param box [String, Array<String>] Filter by Bounding Box
     # @param postal_code [String] Filter by postal code
     # @param postal_code_2 [String] Filter by postal code prefix
@@ -219,8 +219,8 @@ module AddressZen
     # @param bias_city [String] Bias by city
     # @param bias_state [String] Bias by state
     # @param bias_state_code [String] Bias by state code
-    # @param is_pobox [String] Filter by PO Box
-    # @param is_business [String] Filter by business address
+    # @param is_pobox [Boolean, String] Filter by PO Box
+    # @param is_business [Boolean, String] Filter by business address
     # @return [Responses::AutocompleteResponse]
     # @see https://docs.addresszen.com/docs/sdks/ruby/endpoints/find-address
     def find_address(
@@ -285,7 +285,7 @@ module AddressZen
     # @param licensee [String] Licensee Key
     # @param filter [String, Array<String>] Restrict Result Fields
     # @param tags [String, Array<String>] Tags
-    # @param remove_firm [String] Remove Firm
+    # @param remove_firm [Boolean, String] Remove Firm
     # @return [Responses::UsaResolveAddressResponse]
     # @see https://docs.addresszen.com/docs/sdks/ruby/endpoints/retrieve-address
     def retrieve_address(address, licensee: nil, filter: nil, tags: nil, remove_firm: nil)
@@ -309,13 +309,13 @@ module AddressZen
     # Returns place suggestions for a query, ranked by relevance. Places cover countries,
     # administrative areas, capitals and other administrative seats.
     #
-    # @param query [String] Specifies the place to query. Can be shortened to `q=`
+    # @param query [String] Specifies the place to query. `q` is accepted as an alias.
     # @param country_iso [String, Array<String>] Filter by Country
-    # @param bias_country_iso [String, Array<String>] Bias by Country Bias by country ISO code. Uses
-    #   3 letter country code (ISO 3166-1) standard. Bias by multiple countries with a comma
-    #   separated list. E.g. `GBR,IRL`
+    # @param bias_country_iso [String, Array<String>] Bias by country ISO code Boost addresses in
+    #   the given country, as a 3 letter ISO 3166-1 code. Bias by multiple countries with a
+    #   comma-separated list, e.g. `GBR,IRL`.
     # @param bias_lonlat [String] Bias by Geolocation
-    # @param bias_ip [String] Bias by Geolocation of IP
+    # @param bias_ip [Boolean, String] Bias by Geolocation of IP
     # @return [Responses::PlaceResponse]
     # @see https://docs.addresszen.com/docs/sdks/ruby/endpoints/find-place
     def find_place(
@@ -362,7 +362,7 @@ module AddressZen
     # List.
     #
     # Returns a key's licensees, oldest first, up to 100 per request. The list omits canceled
-    # licensees. The key must be enabled for sub-licensing.
+    # licensees. The key must be enabled for sublicensing.
     #
     # Needs the Management Key.
     #
@@ -370,7 +370,7 @@ module AddressZen
     # @param starting_after [String] ID of the licensee after which to list results. Pass the `id`
     #   of the last licensee on the previous page.
     # @param limit [Integer] Limit
-    # @param query [String] Filter results by licensee name. Can be shortened to `q=`
+    # @param query [String] Filter results by licensee name. `q` is accepted as an alias.
     # @return [Responses::LicenseesResponse]
     # @see https://docs.addresszen.com/docs/sdks/ruby/endpoints/list-licensees
     def list_licensees(key, starting_after: nil, limit: nil, query: nil)
@@ -387,7 +387,7 @@ module AddressZen
     # Create.
     #
     # Creates a licensee on a key and returns it with its generated `sl_` key. The key must be
-    # enabled for sub-licensing.
+    # enabled for sublicensing.
     #
     # Needs the Management Key.
     #
@@ -650,8 +650,8 @@ module AddressZen
     # @param query [String] Specifies the phone number to validate. Phone number must include a
     #   country code in an acceptable format. For instance, UK phone numbers should be prefixed with
     #   `+44`, `44` or `0044`.
-    # @param current_carrier [String] When set to `true`, the API retrieves and populates the
-    #   current network of the phone number.
+    # @param current_carrier [Boolean, String] When set to `true`, the API retrieves and populates
+    #   the current network of the phone number.
     # @param tags [String, Array<String>] Tags
     # @return [Responses::PhoneNumberResponse]
     # @see https://docs.addresszen.com/docs/sdks/ruby/endpoints/phone-number-validation

@@ -1,3 +1,5 @@
+<img src="https://docs.addresszen.com/img/sdks/ruby.svg" alt="" width="72">
+
 # AddressZen Ruby SDK
 
 Calls to the AddressZen API from Ruby 3.3 or later, with no runtime dependencies.
