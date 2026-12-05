@@ -648,8 +648,8 @@ module AddressZen
     # the network it was originally assigned to.
     #
     # @param query [String] Specifies the phone number to validate. Phone number must include a
-    #   country code in an acceptable format. For instance, UK phone numbers should be prefixed with
-    #   `+44`, `44` or `0044`.
+    #   country code in an acceptable format. For instance, US phone numbers should be prefixed with
+    #   `+1`, `1` or `001`.
     # @param current_carrier [Boolean, String] When set to `true`, the API retrieves and populates
     #   the current network of the phone number.
     # @param tags [String, Array<String>] Tags
