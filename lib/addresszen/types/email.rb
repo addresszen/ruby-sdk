@@ -39,7 +39,7 @@ module AddressZen
       # suggested emails are not validated.
       #
       # @return [Array<String>]
-      def suggestions = @hash["suggestions"]
+      def suggestions = read_list("suggestions")
     end
   end
 end

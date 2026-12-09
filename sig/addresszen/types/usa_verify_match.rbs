@@ -23,7 +23,7 @@ module AddressZen
 
       private
 
-      def hydrate_match: (Hash[String, untyped] value) -> match
+      def hydrate_match: (untyped value) -> untyped
     end
   end
 end

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4 (2026-12-08)
+
+### Features
+
+* Keep Ruby SDK responses from raising on shape
+* Missing lists read as empty; odd shapes never raise
+* Missing lists read as empty; odd shapes never raise
+
 ## 0.1.3 (2026-12-05)
 
 ### Features
