@@ -7,7 +7,7 @@ module AddressZen
       # Known values: "paf", "pafw", "pafa", "mr", "nyb", "usps", "ecaf", "ecad", "ab", "abp",
       # "herewe", "heret", "heresa", "hereo", "herena", "heremeas", "heremea", "herem", "herei",
       # "herehk", "hereee", "hereap", "gnaf", "kadaster", "kartverket", "sdfi", "cannar", "fodbosa",
-      # "mois", "upujp", "bev", "ban", "swt"
+      # "mois", "upujp", "bev", "ban", "swt", "serp"
       def dataset: () -> String
       # Known values: "GBR", "IMN", "JEY", "GGY", "USA", "PRI", "GUM", "IRL", "VAT", "FRA", "GRL",
       # "NLD", "LUX", "AUT", "GIB", "LIE", "FIN", "ISL", "CHE", "PRT", "BEL", "MCO", "ITA", "FRO",
@@ -133,9 +133,9 @@ module AddressZen
       def zip_classification_code: () -> String
       def city_state_mailing_name_indicator: () -> String
       def carrier_route_rate_sortation: () -> String
-      def finance_number: () -> (String | Float)
-      def congressional_district_number: () -> (String | Float)
-      def county_number: () -> (String | Float)
+      def finance_number: () -> (String | Integer)
+      def congressional_district_number: () -> (String | Integer)
+      def county_number: () -> (String | Integer)
       def native: () -> Types::NativeRecord::t?
     end
   end

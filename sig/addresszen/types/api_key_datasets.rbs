@@ -41,6 +41,7 @@ module AddressZen
       def swt: () -> bool
       def gbrcleanse: () -> bool
       def uspscleanse: () -> bool
+      def serp: () -> bool
     end
   end
 end

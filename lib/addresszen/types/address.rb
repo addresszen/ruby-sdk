@@ -26,12 +26,12 @@ module AddressZen
       # @return [String]
       def dataset = @hash["dataset"]
 
-      # 3 letter country code (ISO 3166-1)
+      # 3-letter country code (ISO 3166-1)
       #
       # @return [String]
       def country_iso = @hash["country_iso"]
 
-      # 2 letter country code (ISO 3166-1)
+      # 2-letter country code (ISO 3166-1)
       #
       # @return [String]
       def country_iso_2 = @hash["country_iso_2"]
@@ -41,7 +41,7 @@ module AddressZen
       # @return [String]
       def country = @hash["country"]
 
-      # Language represented by 2 letter ISO Code (639-1)
+      # Language represented by 2-letter ISO Code (639-1)
       #
       # @return [String]
       def language = @hash["language"]
@@ -79,12 +79,14 @@ module AddressZen
       def last_line = @hash["last_line"]
 
       # Postal code identifying the delivery area. For US addresses this is the 5-digit ZIP Code.
+      # Outside the USA, the full postal code.
       #
       # @return [String]
       def zip_code = @hash["zip_code"]
 
       # Nine-digit code that identifies a small geographic delivery area serviceable by a single
-      # carrier; appears in the last line of the address on a mail piece. USPS addresses only.
+      # carrier; appears in the last line of the address on a mail piece. Outside the USA, the full
+      # postal code, the same as `zip_code`.
       #
       # @return [String]
       def zip_plus_4_code = @hash["zip_plus_4_code"]
@@ -236,23 +238,25 @@ module AddressZen
       def carrier_route_rate_sortation = @hash["carrier_route_rate_sortation"]
 
       # A code assigned to USPS facilities (primarily Post Offices) to collect cost and statistical
-      # data and compile revenue and expense data.
+      # data and compile revenue and expense data. Returned as an integer, so leading zeros are
+      # dropped: pad to 6 digits to recover the code. An empty string if not available.
       #
-      # @return [String, Float]
+      # @return [String, Integer]
       def finance_number = @hash["finance_number"]
 
       # A standard value identifying a geographic area within the United States served by a member
-      # of the U.S. House of Representatives. Blank for APO/FPO/DPO addresses. If there is only one
-      # member of Congress within a state, the code will be "AL" (at large).
+      # of the U.S. House of Representatives, returned as an integer, e.g. `12`. An empty string for
+      # APO/FPO/DPO addresses and for states with a single at-large member.
       #
-      # @return [String, Float]
+      # @return [String, Integer]
       def congressional_district_number = @hash["congressional_district_number"]
 
-      # The Federal Information Processing Standard (FIPS) code assigned to a given county or parish
-      # within a state. In Alaska it identifies a region within the state. Blank for APO/FPO/DPO
-      # addresses whose record type is "S", "H" or "F".
+      # The 3-digit Federal Information Processing Standard (FIPS) code of the county or parish
+      # within its state. In Alaska it identifies a region within the state. Returned as an integer,
+      # so leading zeros are dropped: `61` is FIPS code `061`. Pad to 3 digits to recover the code.
+      # An empty string for APO/FPO/DPO addresses whose record type is "S", "H" or "F".
       #
-      # @return [String, Float]
+      # @return [String, Integer]
       def county_number = @hash["county_number"]
 
       # The raw dataset record backing an address, exactly as the dataset supplies it. One schema

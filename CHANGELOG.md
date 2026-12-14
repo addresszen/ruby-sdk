@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7 (2026-12-14)
+
+### Features
+
+* Export C# code samples, SERP records and LicenseeUpdate
+
 ## 0.1.6 (2026-12-11)
 
 ### Features
