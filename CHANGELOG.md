@@ -1,12 +1,16 @@
 # Changelog
 
-## 0.1.5 (2026-12-11)
+## 0.1.6 (2026-12-11)
 
 ### Features
 
-* Keep Ruby SDK responses from raising on shape
-* Missing lists read as empty; odd shapes never raise
-* Missing lists read as empty; odd shapes never raise
+* Type the nested settings of key and licensee updates
+
+## 0.1.5 (2026-12-11)
+
+### Miscellaneous
+
+* Example updates only; no change to the library
 
 ## 0.1.4 (2026-12-08)
 
